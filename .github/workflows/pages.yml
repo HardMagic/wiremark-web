@@ -79,3 +79,15 @@ jobs:
       - name: Public-surface gate (live)
         if: ${{ !cancelled() }}
         run: node scripts/check-public-surface.mjs --live
+      # Every live page shows the WireMark wordmark (wiremark/site#8): each logo
+      # image served by wiremark.net must equal this commit's file, and no page
+      # may show the template name. Headless Chromium, run from the same commit.
+      - name: Install Node dependencies (live logo gate)
+        if: ${{ !cancelled() }}
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium (live logo gate)
+        if: ${{ !cancelled() }}
+        run: npx playwright install --with-deps chromium
+      - name: Live logo gate (WireMark wordmark)
+        if: ${{ !cancelled() }}
+        run: node scripts/check-live-logo.mjs https://wiremark.net/
