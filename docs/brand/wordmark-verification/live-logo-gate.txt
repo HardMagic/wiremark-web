@@ -1,0 +1,37 @@
+OK   /about.html logos=4 header=3 footer=1 synex=no
+OK   /contact.html logos=4 header=3 footer=1 synex=no
+OK   /faq.html logos=4 header=3 footer=1 synex=no
+OK   /index-2.html logos=4 header=3 footer=1 synex=no
+OK   /index-3.html logos=4 header=3 footer=1 synex=no
+OK   /index-4.html logos=4 header=3 footer=1 synex=no
+OK   /index-5.html logos=4 header=3 footer=1 synex=no
+OK   /index.html logos=4 header=3 footer=1 synex=no
+OK   /news-details.html logos=4 header=3 footer=1 synex=no
+OK   /news-grid.html logos=4 header=3 footer=1 synex=no
+OK   /news.html logos=4 header=3 footer=1 synex=no
+OK   /project-details.html logos=4 header=3 footer=1 synex=no
+OK   /project.html logos=4 header=3 footer=1 synex=no
+OK   /service-details.html logos=4 header=3 footer=1 synex=no
+OK   /service.html logos=4 header=3 footer=1 synex=no
+OK   /404.html logos=4 header=3 footer=1 synex=no
+
+| page | logo | header/footer logos | Synex absent | served logo cache |
+|---|---|---|---|---|
+| /about.html | ok | 3/1 | yes | black-logo.svg: age=25 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=25 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=25 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /contact.html | ok | 3/1 | yes | black-logo.svg: age=21 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=21 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=21 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /faq.html | ok | 3/1 | yes | black-logo.svg: age=22 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=22 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=22 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /index-2.html | ok | 3/1 | yes | black-logo.svg: age=23 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=23 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=23 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /index-3.html | ok | 3/1 | yes | black-logo.svg: age=24 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=24 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=24 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /index-4.html | ok | 3/1 | yes | black-logo.svg: age=26 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=26 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=26 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /index-5.html | ok | 3/1 | yes | black-logo.svg: age=27 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=27 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=27 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /index.html | ok | 3/1 | yes | black-logo.svg: age=1 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=1 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=2 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /news-details.html | ok | 3/1 | yes | black-logo.svg: age=30 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=30 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=30 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /news-grid.html | ok | 3/1 | yes | black-logo.svg: age=4 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=4 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=4 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /news.html | ok | 3/1 | yes | black-logo.svg: age=0 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=0 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=0 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /project-details.html | ok | 3/1 | yes | black-logo.svg: age=6 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=6 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=6 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /project.html | ok | 3/1 | yes | black-logo.svg: age=3 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=3 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=3 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /service-details.html | ok | 3/1 | yes | black-logo.svg: age=5 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=5 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=5 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /service.html | ok | 3/1 | yes | black-logo.svg: age=7 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=7 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=7 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+| /404.html | ok | 3/1 | yes | black-logo.svg: age=13 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; white-logo.svg: age=13 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5"; footer-logo.svg: age=13 last-modified=Sat, 05 Dec 2026 07:21:03 GMT etag=W/"6b13bb5f-8c5" |
+
+LIVE LOGO CHECK CLEAN: 16 pages show the WireMark wordmark
