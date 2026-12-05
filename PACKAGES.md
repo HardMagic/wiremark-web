@@ -13,6 +13,13 @@ Swiper, GSAP, GLightbox, three-free), and first-party IntersectionObserver revea
 
 Site build date: 2026-08-05. Posture-up date: 2026-08-06.
 
+**Wordmark (2026-12-05, wiremark/site#8).** The header and footer logos (`assets/img/logo/black-logo.svg`,
+`assets/img/logo/white-logo.svg`, `assets/img/home-1/footer-logo.svg`) are the word "WireMark" outlined as
+SVG paths, replacing the purchased template's mark and name. Method: glyph outlines from the site's own
+Plus Jakarta Sans (`assets/webfonts/plus-jakarta-sans-normal-latin.woff2`, decoded to TTF with `wawoff2`,
+instanced at wght 600 with `fontkit` 2.0.4 and tracking -0.02em), cap height 24px on a 165x44 viewBox,
+fill `#15171A` (dark) and `#FFFFFF` (light). No Python or hb tools; the generator lives outside the repo.
+
 ---
 
 ## Upgrade table
