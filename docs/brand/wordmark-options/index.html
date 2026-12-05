@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>WireMark wordmark options (A, B, C)</title>
+<style>
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../../../assets/webfonts/plus-jakarta-sans-normal-latin.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: block;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: #eef0f3;
+    color: #15171a;
+    max-width: 420px;
+  }
+  h1 { font-size: 20px; font-weight: 700; margin: 4px 0 4px; }
+  p.lede { font-size: 14px; line-height: 1.4; margin: 0 0 16px; color: #3d4148; }
+  .option { margin: 0 0 18px; }
+  .label { font-size: 14px; font-weight: 700; margin: 0 0 6px; }
+  .tile {
+    border-radius: 12px;
+    padding: 22px 18px;
+    margin: 0 0 8px;
+    line-height: 1;
+    white-space: nowrap;
+    font-size: 40px;
+  }
+  .dark { background: #15171a; color: #ffffff; }
+  .light { background: #ffffff; color: #15171a; border: 1px solid #d5d9df; }
+  .tag { font-size: 12px; color: #5a606a; margin: 0 0 4px 2px; }
+  /* A: the current wordmark lettering */
+  .a { font-weight: 600; letter-spacing: -0.02em; }
+  /* B: heavier, tighter */
+  .b { font-weight: 800; letter-spacing: -0.045em; }
+  /* C: two weights in one word */
+  .c { font-weight: 400; letter-spacing: -0.01em; }
+  .c strong { font-weight: 800; }
+  .qa { margin-top: 20px; padding: 12px; background: #ffffff; border-radius: 10px; font-size: 15px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <h1>WireMark wordmark options</h1>
+  <p class="lede">Plain word, set in the site's own typeface (Plus Jakarta Sans). No mark, no new colour. Each option on dark and on light.</p>
+
+  <section class="option">
+    <p class="label">A</p>
+    <div class="tile dark a">WireMark</div>
+    <div class="tile light a">WireMark</div>
+    <p class="tag">Current outline, weight 600, tracking -0.02em</p>
+  </section>
+
+  <section class="option">
+    <p class="label">B</p>
+    <div class="tile dark b">WireMark</div>
+    <div class="tile light b">WireMark</div>
+    <p class="tag">Heavier, weight 800, tighter tracking -0.045em</p>
+  </section>
+
+  <section class="option">
+    <p class="label">C</p>
+    <div class="tile dark c">Wire<strong>Mark</strong></div>
+    <div class="tile light c">Wire<strong>Mark</strong></div>
+    <p class="tag">Two weights: Wire 400, Mark 800</p>
+  </section>
+
+  <p class="qa">Which wordmark, A, B or C?</p>
+</body>
+</html>
