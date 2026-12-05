@@ -67,6 +67,8 @@ const PRICE = [
 const SUBDOMAIN = /\b((?:[a-z0-9-]+\.)+)wiremark\.net\b/gi;
 // Cloudflare edge rewrites (wiremark/ops#20). Checked on the raw text, so the
 // decoder <script src="/cdn-cgi/..."> counts too.
+const VISIBLE_EXT = new Set(['.html', '.htm', '.svg', '.xml', '.json', '.webmanifest', '.txt']);
+const TEMPLATE_NAME = /\bsynex\b/gi;
 const CDN_CGI = [
   /\/cdn-cgi\//gi,
   /\bdata-cfemail\b/gi,
@@ -107,6 +109,15 @@ export function scanText(rel, text) {
   }
   for (const re of CDN_CGI) {
     for (const m of text.matchAll(re)) add('cdn-cgi', m.index);
+  }
+  // The purchased template's product name must never reach a visitor (wiremark/site#8).
+  // Only text a visitor can read: CSS and JS comments in the vendored template stay as they are.
+  if (VISIBLE_EXT.has(ext)) {
+    for (const m of text.matchAll(TEMPLATE_NAME)) add('template-name', m.index, m[0]);
+    // Markup that spells the name letter by letter (one span per letter) reads as the name
+    // once the tags are dropped, so check the visible text too.
+    const visible = text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]*>/g, '');
+    if (/s\W*y\W*n\W*e\W*x/i.test(visible) && !/\bsynex\b/i.test(text)) add('template-name', 0, 'letters spelling the template name');
   }
 
   if (!HTML_EXT.has(ext)) return found;
@@ -181,12 +192,16 @@ export async function scanLive(base) {
     urls.add(u.href);
   }
   if (urls.size < 3) throw new Error(sitemapUrl + ' lists no pages');
-  const violations = scanText('sitemap.xml', sitemap).map(v => ({ ...v, file: sitemapUrl }));
+  // The template-name rule is a build gate: it runs on _site before deploy. Live runs right after
+  // deploy, while Pages still serves cached HTML for up to 10 minutes (max-age=600), so it would
+  // fail on the old page and say nothing new. Live proof of the wordmark is the Playwright check.
+  const live = v => v.rule !== 'template-name';
+  const violations = scanText('sitemap.xml', sitemap).filter(live).map(v => ({ ...v, file: sitemapUrl }));
   for (const url of urls) {
     const u = new URL(url);
     let rel = u.pathname.replace(/^\//, '') || 'index.html';
     if (rel.endsWith('/')) rel += 'index.html';
-    violations.push(...scanText(rel, await fetchText(url)).map(v => ({ ...v, file: url })));
+    violations.push(...scanText(rel, await fetchText(url)).filter(live).map(v => ({ ...v, file: url })));
   }
   return { scanned: urls.size + 1, violations };
 }
