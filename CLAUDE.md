@@ -31,5 +31,5 @@ Fleet standards and the ownership statement: `~/.claude/CLAUDE.md`.
 - wiremark/ops#21: features only. No sign-in form, password field, price, customer name or logo, internal hostname, or other `*.wiremark.net` link. Every `app.wiremark.net` link has `<small class="wm-private-note">Needs our private network (Ziti)</small>` nearby. Apps stay on Ziti.
 - wiremark/ops#20: no Cloudflare `/cdn-cgi/` rewrite. wiremark/ops#23: certificate and TLS checks.
 - wiremark/ops#6: no Python in this repo; the Font Awesome subset is regenerated with C tools (`PACKAGES.md`).
-- launch-sequence ADR 0016: `lifecycle: static` (maintained, not migrating). ADR 0004: commit-metadata trailers (`Refs`, `Intent`, `Schema`, agent trailers).
+- launch-sequence ADR 0016: `lifecycle: static` (maintained, not migrating). ADR 0004 (proposed; lint advisory): commit-metadata trailers (`Refs`, `Intent`, `Schema`, `Lane`, `Test-Scope`).
 - wiremark/site#8: every served logo must equal this commit's wordmark file, and no page may show the template name.
