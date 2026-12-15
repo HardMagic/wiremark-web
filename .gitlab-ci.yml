@@ -32,7 +32,7 @@ public-surface:
   needs: []
   interruptible: true
   # renovate: datasource=docker depName=node
-  image: harbor.focuscell.org/dockerhub-proxy/library/node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+  image: harbor.focuscell.org/dockerhub-proxy/library/node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
   script:
     - node scripts/check-public-surface.mjs --self-test
     # Offline rules of the live TLS check (wiremark/ops#23); the live check
@@ -57,7 +57,7 @@ hero-idle:
   needs: []
   interruptible: true
   # renovate: datasource=docker depName=mcr.microsoft.com/playwright
-  image: harbor.focuscell.org/mcr-proxy/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+  image: harbor.focuscell.org/mcr-proxy/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
   variables:
     npm_config_cache: "$CI_PROJECT_DIR/.npm-cache"
     KUBERNETES_CPU_REQUEST: "1"
