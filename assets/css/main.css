@@ -87,6 +87,9 @@ Version: 1.0.0
   --black: #000;
   --white: #fff;
   --theme: #007BFF;
+  /* The theme blue as text on the light page ground: #007BFF reaches only 3.5 to 1
+     on --body, this reaches 5.1 to 1 (WCAG AA asks 4.5 to 1). wiremark/qa#40 */
+  --theme-text: #0062CC;
   --header: #15171A;
   --text: #15171ACC;
   --border: #FCFCFC;
@@ -1432,10 +1435,10 @@ span {
   transition: all 0.4s ease-in-out;
 }
 .header-main .navbar .navbar-nav .nav-item .nav-link:hover {
-  color: var(--theme);
+  color: var(--theme-text);
 }
 .header-main .navbar .navbar-nav .nav-item .nav-link.active {
-  color: var(--theme);
+  color: var(--theme-text);
 }
 .header-main .menu-right-info .sign-in-link {
   font-size: 16px;
