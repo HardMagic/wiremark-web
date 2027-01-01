@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "net.wiremark.designmobile",
+      "sha256_cert_fingerprints": [
+        "F8:DA:7C:5D:75:59:56:3E:92:6A:B1:04:37:11:D7:74:4A:39:E3:08:A4:F3:DA:3D:D6:69:6A:ED:79:AB:89:87"
+      ]
+    }
+  }
+]

@@ -24,6 +24,9 @@ mkdir -p "$out"
 cp ./*.html "$out"/
 cp -R assets "$out"/
 cp CNAME robots.txt sitemap.xml .nojekyll "$out"/
+# The Design app's link file (wiremark/ops#68), and nothing else from there.
+mkdir -p "$out"/.well-known
+cp .well-known/assetlinks.json "$out"/.well-known/
 
 # Source maps are for local debugging only.
 find "$out" -name '*.map' -type f -delete

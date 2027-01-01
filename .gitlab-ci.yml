@@ -41,6 +41,9 @@ public-surface:
     - node scripts/check-tls.mjs --self-test
     - sh scripts/build-site.sh _site
     - node scripts/check-public-surface.mjs _site
+    # The Design app's sign-in return (wiremark/ops#68).
+    - node scripts/check-design-return.mjs --self-test
+    - node scripts/check-design-return.mjs _site
 
 # Hero idle check (wiremark/site#5, #6): the .image-distortion WebGL hover
 # effect draws on demand and leaves the main thread idle, and the page's own
