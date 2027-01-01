@@ -20,6 +20,24 @@ const LINKS = [{
   },
 }];
 const CSP = "default-src 'none'; base-uri 'none'; form-action 'none'";
+// The whole page, byte for byte: HTML has too many spellings to list what is
+// forbidden. A change to the page is a change here, read by a person.
+const PAGE = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Return to the Wiremark Design app</title>
+</head>
+<body>
+<h1>Return to the Wiremark Design app</h1>
+<p>This address opens the app on a phone that has it. There is nothing to do on this page: close it.</p>
+</body>
+</html>
+`;
 
 export function violations(links, page, others) {
   const found = [];
@@ -28,15 +46,8 @@ export function violations(links, page, others) {
   } catch {
     found.push('assetlinks.json must name only our package and our release key');
   }
-  // Only these elements: anything that runs or loads is another element.
-  const tags = [...page.matchAll(/<\/?\s*([a-z][a-z0-9-]*)/gi)].map((m) => m[1].toLowerCase());
-  const allowed = new Set(['html', 'head', 'meta', 'title', 'body', 'h1', 'p']);
-  for (const tag of tags) if (!allowed.has(tag)) found.push('return page: element <' + tag + '> is not allowed');
-  if (/\s(on[a-z]+|href|src|style|content\s*=\s*"\d+\s*;\s*url)\s*=/i.test(page) || /http-equiv\s*=\s*"refresh"/i.test(page)) {
-    found.push('return page: no handler, link, source, style or refresh');
-  }
-  if (!page.includes('<meta http-equiv="Content-Security-Policy" content="' + CSP + '">')) found.push('return page: content security policy');
-  if (!page.includes('<meta name="referrer" content="no-referrer">')) found.push('return page: no-referrer');
+  // Nothing runs, loads or redirects, and no referrer leaves: see PAGE.
+  if (page !== PAGE) found.push('return page: differs from the expected page');
   // A service worker on this origin would see the address the page is opened with.
   if (others.some((text) => /serviceWorker/.test(text))) found.push('no service worker on this site');
   return found;
@@ -67,6 +78,10 @@ if (process.argv[2] === '--self-test') {
     'a refresh': [links, page.replace('<meta charset="utf-8">', '<meta http-equiv="refresh" content="0">'), []],
     'no policy': [links, page.replace(CSP, "default-src *"), []],
     'a referrer': [links, page.replace('no-referrer', 'origin'), []],
+    'a second referrer': [links, page.replace('<title>', '<meta name="referrer" content="unsafe-url"><title>'), []],
+    'a commented-out policy': [links, page.replace(/<meta http-equiv[^>]*>/, '<!-- $& -->')
+      .replace('<body>', '<body/onload="x()">'), []],
+    'an unquoted refresh': [links, page.replace('<title>', "<meta http-equiv=refresh content='0;url=//x.example'><title>"), []],
     'a service worker': [links, page, ['navigator.serviceWorker.register("/w.js")']],
   };
   for (const [what, args] of Object.entries(bad)) {
