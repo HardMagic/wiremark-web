@@ -36,6 +36,10 @@ jobs:
         run: sh scripts/build-site.sh _site
       - name: Public-surface gate
         run: node scripts/check-public-surface.mjs _site
+      # A push to main that skips the merge request still publishes here, so the
+      # Design app's sign-in return is held here too (wiremark/ops#68).
+      - name: Design app sign-in return
+        run: node scripts/check-design-return.mjs _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
